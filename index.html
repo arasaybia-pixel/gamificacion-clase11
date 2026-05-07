@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tema 6 · Presentaciones Interactivas II · Clase 11</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --dark: #0a0a1a;
+      --dark2: #0f0f2e;
+      --purple: #6c3fc5;
+      --purple-light: #8b5cf6;
+      --teal: #0ea5e9;
+      --orange: #f97316;
+      --pink: #ec4899;
+      --green: #10b981;
+      --yellow: #f59e0b;
+      --red: #ef4444;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --card-bg: rgba(255,255,255,0.04);
+      --card-border: rgba(255,255,255,0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--dark); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.7; overflow-x: hidden; }
+
+    /* PROGRESS BAR */
+    #progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--purple), var(--teal), var(--orange)); width: 0%; z-index: 9999; transition: width 0.1s; }
+
+    /* NAV */
+    nav { position: fixed; top: 3px; left: 0; right: 0; z-index: 1000; background: rgba(10,10,26,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid var(--card-border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+    .nav-brand { display: flex; align-items: center; gap: 0.75rem; }
+    .nav-badge { background: linear-gradient(135deg, var(--purple), var(--teal)); color: white; font-size: 0.65rem; font-weight: 800; padding: 0.25rem 0.6rem; border-radius: 6px; letter-spacing: 0.05em; }
+    .nav-title { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+    .nav-links { display: flex; gap: 0.25rem; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.75rem; font-weight: 500; padding: 0.35rem 0.75rem; border-radius: 6px; transition: all 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: white; background: var(--card-bg); }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 6rem 2rem 4rem; }
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(108,63,197,0.35) 0%, transparent 70%), radial-gradient(ellipse 60% 50% at 80% 80%, rgba(14,165,233,0.2) 0%, transparent 60%), var(--dark); }
+    .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(108,63,197,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(108,63,197,0.06) 1px, transparent 1px); background-size: 60px 60px; }
+    .hero-content { position: relative; z-index: 2; text-align: center; max-width: 900px; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(108,63,197,0.2); border: 1px solid rgba(108,63,197,0.4); color: var(--purple-light); font-size: 0.75rem; font-weight: 600; padding: 0.4rem 1rem; border-radius: 100px; margin-bottom: 2rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; }
+    .hero h1 .line1 { color: white; display: block; }
+    .hero h1 .line2 { background: linear-gradient(135deg, var(--teal), var(--purple-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: block; }
+    .hero h1 .line3 { background: linear-gradient(135deg, var(--orange), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: block; }
+    .hero-desc { font-size: 1.1rem; color: var(--text-muted); max-width: 650px; margin: 0 auto 2.5rem; }
+    .hero-meta { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .hero-meta-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--text-muted); }
+    .hero-meta-item span { color: white; font-weight: 600; }
+    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: linear-gradient(135deg, var(--purple), var(--teal)); color: white; padding: 0.85rem 2rem; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(108,63,197,0.4); }
+    .btn-secondary { background: var(--card-bg); border: 1px solid var(--card-border); color: white; padding: 0.85rem 2rem; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .btn-secondary:hover { background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+    .btn-orange { background: linear-gradient(135deg, var(--orange), var(--pink)); color: white; padding: 0.85rem 2rem; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .btn-orange:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(249,115,22,0.4); }
+    .floating-cards { position: absolute; inset: 0; pointer-events: none; }
+    .float-card { position: absolute; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 0.75rem 1.25rem; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); backdrop-filter: blur(10px); animation: float 6s ease-in-out infinite; }
+    .float-card:nth-child(1) { top: 18%; left: 5%; animation-delay: 0s; color: var(--teal); border-color: rgba(14,165,233,0.3); }
+    .float-card:nth-child(2) { top: 25%; right: 5%; animation-delay: 1.5s; color: var(--orange); border-color: rgba(249,115,22,0.3); }
+    .float-card:nth-child(3) { bottom: 25%; left: 4%; animation-delay: 3s; color: var(--pink); border-color: rgba(236,72,153,0.3); }
+    .float-card:nth-child(4) { bottom: 20%; right: 4%; animation-delay: 4.5s; color: var(--green); border-color: rgba(16,185,129,0.3); }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+    /* SECTIONS */
+    section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+    .section-label { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--purple-light); margin-bottom: 1rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; color: white; margin-bottom: 1rem; line-height: 1.2; }
+    .section-subtitle { font-size: 1.05rem; color: var(--text-muted); max-width: 700px; margin-bottom: 3rem; }
+    .divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--card-border), transparent); margin: 0; }
+
+    /* PROBLEMA */
+    .problema-card { background: linear-gradient(135deg, rgba(108,63,197,0.15), rgba(14,165,233,0.1)); border: 1px solid rgba(108,63,197,0.3); border-radius: 20px; padding: 3rem; text-align: center; position: relative; overflow: hidden; }
+    .problema-card::before { content: '?'; position: absolute; top: -20px; right: 30px; font-size: 12rem; font-weight: 900; color: rgba(108,63,197,0.08); line-height: 1; font-family: 'Playfair Display', serif; }
+    .problema-card blockquote { font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 700; color: white; line-height: 1.4; position: relative; z-index: 1; }
+    .problema-card blockquote::before { content: '"'; color: var(--purple-light); font-size: 4rem; line-height: 0; vertical-align: -1.5rem; margin-right: 0.25rem; }
+    .problema-card blockquote::after { content: '"'; color: var(--purple-light); font-size: 4rem; line-height: 0; vertical-align: -1.5rem; margin-left: 0.25rem; }
+
+    /* AGENDA */
+    .agenda-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+    .agenda-item { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.75rem 1.5rem; transition: all 0.3s; position: relative; overflow: hidden; }
+    .agenda-item::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+    .agenda-item:nth-child(1)::before { background: linear-gradient(90deg, var(--purple), var(--teal)); }
+    .agenda-item:nth-child(2)::before { background: linear-gradient(90deg, var(--teal), var(--green)); }
+    .agenda-item:nth-child(3)::before { background: linear-gradient(90deg, var(--orange), var(--pink)); }
+    .agenda-item:nth-child(4)::before { background: linear-gradient(90deg, var(--pink), var(--purple)); }
+    .agenda-item:nth-child(5)::before { background: linear-gradient(90deg, var(--yellow), var(--orange)); }
+    .agenda-item:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.15); }
+    .agenda-num { font-size: 2.5rem; font-weight: 900; color: rgba(255,255,255,0.08); font-family: 'Playfair Display', serif; line-height: 1; margin-bottom: 0.75rem; }
+    .agenda-icon { font-size: 1.75rem; margin-bottom: 0.75rem; display: block; }
+    .agenda-title { font-size: 0.9rem; font-weight: 700; color: white; }
+
+    /* OBJETIVOS */
+    .objetivos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .objetivo-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.75rem; display: flex; gap: 1rem; align-items: flex-start; transition: all 0.3s; }
+    .objetivo-card:hover { transform: translateY(-3px); border-color: rgba(108,63,197,0.3); }
+    .objetivo-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .objetivo-text h4 { font-size: 0.9rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+    .objetivo-text p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* CONTENT SECTIONS */
+    .content-block { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-bottom: 4rem; }
+    .content-block.reverse { direction: rtl; }
+    .content-block.reverse > * { direction: ltr; }
+    .content-text h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: white; margin-bottom: 1rem; line-height: 1.2; }
+    .content-text p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.8; margin-bottom: 1rem; }
+    .content-text p strong { color: white; }
+    .content-image { border-radius: 20px; overflow: hidden; border: 1px solid var(--card-border); }
+    .content-image img { width: 100%; height: 280px; object-fit: cover; display: block; }
+
+    /* PRINCIPIOS CARDS */
+    .principios-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+    .principio-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 2rem; transition: all 0.3s; }
+    .principio-card:hover { transform: translateY(-4px); }
+    .principio-num { font-size: 3rem; font-weight: 900; font-family: 'Playfair Display', serif; line-height: 1; margin-bottom: 1rem; }
+    .principio-card h4 { font-size: 1rem; font-weight: 700; color: white; margin-bottom: 0.75rem; }
+    .principio-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+    .principio-card ul { list-style: none; padding: 0; }
+    .principio-card ul li { font-size: 0.82rem; color: var(--text-muted); padding: 0.3rem 0; padding-left: 1.2rem; position: relative; }
+    .principio-card ul li::before { content: '→'; position: absolute; left: 0; color: var(--purple-light); font-size: 0.75rem; }
+
+    /* REGLA 6x6 */
+    .regla-box { background: linear-gradient(135deg, rgba(249,115,22,0.1), rgba(236,72,153,0.1)); border: 1px solid rgba(249,115,22,0.3); border-radius: 20px; padding: 2.5rem; margin-bottom: 2rem; }
+    .regla-box h3 { font-size: 1.3rem; font-weight: 800; color: var(--orange); margin-bottom: 1rem; }
+    .regla-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .regla-item { background: rgba(255,255,255,0.04); border-radius: 12px; padding: 1.25rem; }
+    .regla-item .regla-num { font-size: 2.5rem; font-weight: 900; color: var(--orange); font-family: 'Playfair Display', serif; line-height: 1; }
+    .regla-item p { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.4rem; }
+
+    /* COLOR SECTION */
+    .color-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .color-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.75rem; transition: all 0.3s; }
+    .color-card:hover { transform: translateY(-3px); }
+    .color-swatch { width: 100%; height: 80px; border-radius: 10px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: white; letter-spacing: 0.1em; }
+    .color-card h4 { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.5rem; }
+    .color-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* STORYTELLING */
+    .story-arc { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 2.5rem; margin-bottom: 2rem; }
+    .story-arc h3 { font-size: 1.3rem; font-weight: 800; color: white; margin-bottom: 2rem; }
+    .arc-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; position: relative; }
+    .arc-steps::before { content: ''; position: absolute; top: 30px; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, var(--purple), var(--teal), var(--orange), var(--pink), var(--green)); z-index: 0; }
+    .arc-step { text-align: center; position: relative; z-index: 1; }
+    .arc-dot { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 1rem; border: 3px solid; }
+    .arc-step:nth-child(1) .arc-dot { background: rgba(108,63,197,0.2); border-color: var(--purple); }
+    .arc-step:nth-child(2) .arc-dot { background: rgba(14,165,233,0.2); border-color: var(--teal); }
+    .arc-step:nth-child(3) .arc-dot { background: rgba(249,115,22,0.2); border-color: var(--orange); }
+    .arc-step:nth-child(4) .arc-dot { background: rgba(236,72,153,0.2); border-color: var(--pink); }
+    .arc-step:nth-child(5) .arc-dot { background: rgba(16,185,129,0.2); border-color: var(--green); }
+    .arc-step h5 { font-size: 0.8rem; font-weight: 700; color: white; margin-bottom: 0.4rem; }
+    .arc-step p { font-size: 0.72rem; color: var(--text-muted); padding: 0 0.5rem; }
+
+    /* TECNICAS STORYTELLING */
+    .tecnicas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .tecnica-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 2rem; transition: all 0.3s; position: relative; overflow: hidden; }
+    .tecnica-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; }
+    .tecnica-card:nth-child(1)::after { background: linear-gradient(90deg, var(--purple), var(--teal)); }
+    .tecnica-card:nth-child(2)::after { background: linear-gradient(90deg, var(--orange), var(--pink)); }
+    .tecnica-card:nth-child(3)::after { background: linear-gradient(90deg, var(--teal), var(--green)); }
+    .tecnica-card:nth-child(4)::after { background: linear-gradient(90deg, var(--yellow), var(--orange)); }
+    .tecnica-card:nth-child(5)::after { background: linear-gradient(90deg, var(--pink), var(--purple)); }
+    .tecnica-card:nth-child(6)::after { background: linear-gradient(90deg, var(--green), var(--teal)); }
+    .tecnica-card:hover { transform: translateY(-4px); }
+    .tecnica-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+    .tecnica-card h4 { font-size: 1rem; font-weight: 800; color: white; margin-bottom: 0.75rem; }
+    .tecnica-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+    .tecnica-example { margin-top: 1rem; background: rgba(255,255,255,0.04); border-radius: 8px; padding: 0.75rem; font-size: 0.8rem; color: var(--teal); font-style: italic; border-left: 3px solid var(--teal); }
+
+    /* NEURODIDÁCTICA */
+    .neuro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+    .neuro-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.75rem; text-align: center; transition: all 0.3s; }
+    .neuro-card:hover { transform: translateY(-4px); border-color: rgba(108,63,197,0.3); }
+    .neuro-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .neuro-card h4 { font-size: 0.9rem; font-weight: 700; color: white; margin-bottom: 0.5rem; }
+    .neuro-card p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+    .neuro-stat { font-size: 1.8rem; font-weight: 900; font-family: 'Playfair Display', serif; margin-bottom: 0.25rem; }
+
+    /* ACTIVIDAD 2 */
+    .actividad-header { background: linear-gradient(135deg, rgba(249,115,22,0.15), rgba(236,72,153,0.1)); border: 1px solid rgba(249,115,22,0.3); border-radius: 20px; padding: 3rem; margin-bottom: 2rem; }
+    .actividad-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(249,115,22,0.2); border: 1px solid rgba(249,115,22,0.4); color: var(--orange); font-size: 0.75rem; font-weight: 700; padding: 0.4rem 1rem; border-radius: 100px; margin-bottom: 1.5rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .actividad-header h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: white; margin-bottom: 1rem; }
+    .actividad-header p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.8; }
+    .tareas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+    .tarea-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.75rem; transition: all 0.3s; }
+    .tarea-card:hover { transform: translateY(-3px); }
+    .tarea-num { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .tarea-card h4 { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 0.75rem; }
+    .tarea-card p { font-size: 0.83rem; color: var(--text-muted); line-height: 1.7; }
+    .tarea-tip { margin-top: 1rem; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.2); border-radius: 8px; padding: 0.75rem; font-size: 0.78rem; color: var(--green); }
+
+    /* EJEMPLO RESOLUCIÓN */
+    .ejemplo-section { background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(14,165,233,0.08)); border: 1px solid rgba(16,185,129,0.25); border-radius: 20px; padding: 3rem; margin-bottom: 2rem; }
+    .ejemplo-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(16,185,129,0.2); border: 1px solid rgba(16,185,129,0.4); color: var(--green); font-size: 0.75rem; font-weight: 700; padding: 0.4rem 1rem; border-radius: 100px; margin-bottom: 1.5rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .ejemplo-section h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: white; margin-bottom: 0.75rem; }
+    .ejemplo-section > p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2rem; }
+    .ejemplo-block { background: rgba(255,255,255,0.04); border-radius: 14px; padding: 1.75rem; margin-bottom: 1.5rem; border-left: 4px solid; }
+    .ejemplo-block.purple { border-color: var(--purple-light); }
+    .ejemplo-block.teal { border-color: var(--teal); }
+    .ejemplo-block.orange { border-color: var(--orange); }
+    .ejemplo-block.green { border-color: var(--green); }
+    .ejemplo-block.pink { border-color: var(--pink); }
+    .ejemplo-block h4 { font-size: 0.9rem; font-weight: 800; color: white; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+    .ejemplo-block p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.8; }
+    .ejemplo-block p strong { color: white; }
+    .ejemplo-block ul { list-style: none; padding: 0; }
+    .ejemplo-block ul li { font-size: 0.83rem; color: var(--text-muted); padding: 0.35rem 0; padding-left: 1.5rem; position: relative; line-height: 1.6; }
+    .ejemplo-block ul li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+    .ejemplo-nota { background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(249,115,22,0.08)); border: 1px solid rgba(245,158,11,0.3); border-radius: 12px; padding: 1.25rem 1.5rem; font-size: 0.85rem; color: var(--yellow); margin-top: 1.5rem; }
+    .ejemplo-nota strong { color: white; }
+
+    /* RÚBRICA */
+    .rubrica-section { margin-bottom: 2rem; }
+    .rubrica-section h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: white; margin-bottom: 1.5rem; }
+    .rubrica-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .rubrica-table th { background: rgba(108,63,197,0.3); color: white; padding: 0.85rem 1rem; text-align: left; font-weight: 700; font-size: 0.78rem; }
+    .rubrica-table th:first-child { border-radius: 10px 0 0 0; }
+    .rubrica-table th:last-child { border-radius: 0 10px 0 0; }
+    .rubrica-table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--card-border); color: var(--text-muted); vertical-align: top; line-height: 1.5; }
+    .rubrica-table tr:hover td { background: rgba(255,255,255,0.02); }
+    .rubrica-table td:first-child { color: white; font-weight: 600; }
+    .nivel-1 { color: var(--red) !important; }
+    .nivel-2 { color: var(--yellow) !important; }
+    .nivel-3 { color: var(--teal) !important; }
+    .nivel-4 { color: var(--green) !important; }
+    .peso-badge { display: inline-block; background: rgba(108,63,197,0.2); color: var(--purple-light); font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 4px; margin-left: 0.5rem; }
+    .puntuacion-total { background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(14,165,233,0.1)); border: 1px solid rgba(16,185,129,0.3); border-radius: 12px; padding: 1.25rem 1.5rem; text-align: right; font-size: 1rem; font-weight: 700; color: var(--green); margin-top: 1rem; }
+    .penalizacion-box { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.2); border-radius: 10px; padding: 1rem 1.5rem; font-size: 0.82rem; color: var(--text-muted); margin-top: 1rem; }
+    .penalizacion-box strong { color: var(--red); }
+
+    /* RECURSOS */
+    .recursos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .recurso-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.75rem; transition: all 0.3s; }
+    .recurso-card:hover { transform: translateY(-3px); border-color: rgba(108,63,197,0.3); }
+    .recurso-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+    .recurso-card h4 { font-size: 0.9rem; font-weight: 700; color: white; margin-bottom: 0.5rem; }
+    .recurso-card p { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.6; }
+    .recurso-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--teal); font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: all 0.2s; }
+    .recurso-link:hover { color: white; }
+
+    /* PROXIMA CLASE */
+    .proxima-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+    .proxima-content h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: white; margin-bottom: 1rem; }
+    .proxima-content p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.5rem; }
+    .proxima-temas { display: flex; flex-direction: column; gap: 0.75rem; }
+    .proxima-tema { display: flex; align-items: center; gap: 1rem; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 0.85rem 1.25rem; }
+    .proxima-tema-num { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--teal)); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; color: white; flex-shrink: 0; }
+    .proxima-tema p { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+    .proxima-tema p strong { color: white; }
+    .proxima-image { border-radius: 20px; overflow: hidden; border: 1px solid var(--card-border); }
+    .proxima-image img { width: 100%; height: 300px; object-fit: cover; }
+
+    /* FOOTER */
+    footer { background: rgba(0,0,0,0.4); border-top: 1px solid var(--card-border); padding: 3rem 2rem; text-align: center; }
+    .footer-nav { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .footer-nav a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-nav a:hover { color: white; }
+    .footer-copy { font-size: 0.8rem; color: rgba(148,163,184,0.5); }
+
+    /* SCROLL REVEAL */
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* CHIPS */
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .chip { background: rgba(255,255,255,0.06); border: 1px solid var(--card-border); color: var(--text-muted); font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 100px; }
+    .chip.purple { background: rgba(108,63,197,0.15); border-color: rgba(108,63,197,0.3); color: var(--purple-light); }
+    .chip.teal { background: rgba(14,165,233,0.15); border-color: rgba(14,165,233,0.3); color: var(--teal); }
+    .chip.orange { background: rgba(249,115,22,0.15); border-color: rgba(249,115,22,0.3); color: var(--orange); }
+    .chip.green { background: rgba(16,185,129,0.15); border-color: rgba(16,185,129,0.3); color: var(--green); }
+
+    /* QUOTE HIGHLIGHT */
+    .quote-highlight { background: linear-gradient(135deg, rgba(108,63,197,0.1), rgba(14,165,233,0.08)); border-left: 4px solid var(--purple-light); border-radius: 0 12px 12px 0; padding: 1.5rem 2rem; margin: 2rem 0; }
+    .quote-highlight blockquote { font-size: 1.05rem; color: white; font-style: italic; line-height: 1.7; }
+    .quote-highlight cite { display: block; margin-top: 0.75rem; font-size: 0.82rem; color: var(--purple-light); font-style: normal; font-weight: 600; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .content-block, .proxima-grid { grid-template-columns: 1fr; }
+      .content-block.reverse { direction: ltr; }
+      .principios-grid { grid-template-columns: 1fr; }
+      .arc-steps { grid-template-columns: 1fr; }
+      .arc-steps::before { display: none; }
+      .regla-grid { grid-template-columns: 1fr; }
+      .rubrica-table { font-size: 0.72rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-badge">CLASE 11</div>
+    <div class="nav-title">Máster en Gamificación Educativa · UNIR</div>
+  </div>
+  <div class="nav-links">
+    <a href="#problema">Problema</a>
+    <a href="#diseno">Diseño</a>
+    <a href="#storytelling">Storytelling</a>
+    <a href="#neuro">Neurodidáctica</a>
+    <a href="#actividad">Actividad 2</a>
+    <a href="#ejemplo">Ejemplo</a>
+    <a href="#rubrica">Rúbrica</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="floating-cards">
+    <div class="float-card">🎨 Diseño Visual</div>
+    <div class="float-card">📖 Storytelling</div>
+    <div class="float-card">🧠 Neurodidáctica</div>
+    <div class="float-card">🎮 Gamificación</div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ Sesión 8 · Tema 6 · Parte II</div>
+    <h1>
+      <span class="line1">Presentaciones</span>
+      <span class="line2">Diseño Atractivo</span>
+      <span class="line3">y Storytelling</span>
+    </h1>
+    <p class="hero-desc">Domina los principios del diseño visual, la narrativa y el storytelling para crear experiencias educativas que emocionan, enganchan y generan aprendizaje significativo y duradero.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">🕐 <span>Clase 11 · 60 minutos</span></div>
+      <div class="hero-meta-item">🎓 <span>Máster Universitario en Gamificación Educativa</span></div>
+      <div class="hero-meta-item">👩‍🏫 <span>Arasay Padrón Álvarez</span></div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#diseno" class="btn-primary">▶ Comenzar la sesión</a>
+      <a href="#actividad" class="btn-orange">🎯 Ir a Actividad 2</a>
+      <a href="#ejemplo" class="btn-secondary">✨ Ver Ejemplo Resuelto</a>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <div class="reveal">
+    <div class="section-label">🤔 El Reto de Hoy</div>
+    <div class="problema-card">
+      <blockquote>¿Cómo integramos la narrativa y el storytelling en las presentaciones educativas para que el conocimiento no se olvide?</blockquote>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- AGENDA -->
+<section id="agenda">
+  <div class="reveal">
+    <div class="section-label">📋 Agenda</div>
+    <h2 class="section-title">¿Qué veremos hoy?</h2>
+    <p class="section-subtitle">Cinco bloques de contenido que transformarán tu forma de diseñar y narrar en el aula digital.</p>
+    <div class="agenda-grid">
+      <div class="agenda-item">
+        <div class="agenda-num">01</div>
+        <span class="agenda-icon">🎨</span>
+        <div class="agenda-title">Diseño atractivo e interactivo</div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-num">02</div>
+        <span class="agenda-icon">🎨</span>
+        <div class="agenda-title">Color, tipografía y jerarquía visual</div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-num">03</div>
+        <span class="agenda-icon">📖</span>
+        <div class="agenda-title">Narrativa y storytelling educativo</div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-num">04</div>
+        <span class="agenda-icon">🧠</span>
+        <div class="agenda-title">Neurodidáctica del diseño</div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-num">05</div>
+        <span class="agenda-icon">🎯</span>
+        <div class="agenda-title">Actividad 2 y ejemplo resuelto</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OBJETIVOS -->
+<section id="objetivos">
+  <div class="reveal">
+    <div class="section-label">🎯 Objetivos de Aprendizaje</div>
+    <h2 class="section-title">Al finalizar esta sesión serás capaz de…</h2>
+    <div class="objetivos-grid">
+      <div class="objetivo-card">
+        <div class="objetivo-icon" style="background:rgba(108,63,197,0.2)">🎨</div>
+        <div class="objetivo-text">
+          <h4>Aplicar principios de diseño visual</h4>
+          <p>Dominar la jerarquía visual, la regla 6×6, el uso estratégico del color y la tipografía para crear presentaciones claras y atractivas.</p>
+        </div>
+      </div>
+      <div class="objetivo-card">
+        <div class="objetivo-icon" style="background:rgba(14,165,233,0.2)">📖</div>
+        <div class="objetivo-text">
+          <h4>Construir narrativas educativas</h4>
+          <p>Estructurar el contenido siguiendo un arco narrativo que genere tensión, curiosidad y resolución, transformando datos en historias memorables.</p>
+        </div>
+      </div>
+      <div class="objetivo-card">
+        <div class="objetivo-icon" style="background:rgba(249,115,22,0.2)">🧠</div>
+        <div class="objetivo-text">
+          <h4>Integrar principios neurodidácticos</h4>
+          <p>Aplicar conocimientos sobre la memoria, la emoción y la atención para diseñar materiales que el cerebro procesa y retiene con mayor eficacia.</p>
+        </div>
+      </div>
+      <div class="objetivo-card">
+        <div class="objetivo-icon" style="background:rgba(16,185,129,0.2)">🎮</div>
+        <div class="objetivo-text">
+          <h4>Crear recursos multimedia gamificados</h4>
+          <p>Diseñar y editar imágenes, audios y recursos digitales integrados en una experiencia gamificada coherente y pedagógicamente sólida.</p>
+        </div>
+      </div>
+      <div class="objetivo-card">
+        <div class="objetivo-icon" style="background:rgba(236,72,153,0.2)">⚖️</div>
+        <div class="objetivo-text">
+          <h4>Usar la IA de forma crítica y ética</h4>
+          <p>Generar recursos con IA generativa, evaluando críticamente los resultados y citando correctamente su uso según las pautas académicas.</p>
+        </div>
+      </div>
+      <div class="objetivo-card">
+        <div class="objetivo-icon" style="background:rgba(245,158,11,0.2)">🔍</div>
+        <div class="objetivo-text">
+          <h4>Curar contenidos digitales de calidad</h4>
+          <p>Aplicar estrategias de búsqueda avanzada para seleccionar recursos pertinentes, fiables y legalmente adecuados para el aula.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DISEÑO ATRACTIVO -->
+<section id="diseno">
+  <div class="reveal">
+    <div class="section-label">🎨 Diseño Atractivo e Interactivo</div>
+    <h2 class="section-title">Los principios que transforman una diapositiva en una experiencia</h2>
+    <p class="section-subtitle">El diseño visual no es decoración: es arquitectura del aprendizaje. Cada decisión estética tiene una consecuencia cognitiva en quien aprende.</p>
+
+    <div class="quote-highlight">
+      <blockquote>El cerebro procesa las imágenes 60.000 veces más rápido que el texto. Un diseño bien pensado no solo comunica: activa, emociona y ancla el conocimiento en la memoria a largo plazo.</blockquote>
+      <cite>— Principio de la Doble Codificación, Allan Paivio (1971)</cite>
+    </div>
+
+    <div class="principios-grid">
+      <div class="principio-card">
+        <div class="principio-num" style="color:rgba(108,63,197,0.4)">01</div>
+        <h4>Organización Lógica y Jerarquía</h4>
+        <p>La información debe estar estructurada jerárquicamente para que el ojo del espectador sepa siempre dónde mirar primero, segundo y tercero. Sin jerarquía, todo compite y nada gana.</p>
+        <ul style="margin-top:1rem">
+          <li>Título → Subtítulo → Cuerpo → Detalle</li>
+          <li>Agrupar información en bloques con títulos guía</li>
+          <li>Dividir temas complejos en varias diapositivas</li>
+          <li>Un solo mensaje principal por diapositiva</li>
+          <li>Usar el espacio en blanco como elemento activo</li>
+        </ul>
+      </div>
+      <div class="principio-card">
+        <div class="principio-num" style="color:rgba(14,165,233,0.4)">02</div>
+        <h4>Tipografía y Legibilidad</h4>
+        <p>La tipografía comunica antes de que se lea una sola palabra. El tipo de letra, su tamaño y su peso transmiten jerarquía, emoción y credibilidad de forma inmediata y subconsciente.</p>
+        <ul style="margin-top:1rem">
+          <li>Fuentes sans-serif para mayor claridad en pantalla</li>
+          <li>Tamaño mínimo: 24pt texto, 36pt títulos</li>
+          <li>Máximo 2 familias tipográficas por presentación</li>
+          <li>Resaltar conceptos clave en negrita o color</li>
+          <li>Interlineado 1.5 para facilitar la lectura</li>
+        </ul>
+      </div>
+      <div class="principio-card">
+        <div class="principio-num" style="color:rgba(249,115,22,0.4)">03</div>
+        <h4>Elementos Visuales e Iconografía</h4>
+        <p>Las imágenes, gráficos e iconos no son adornos: son atajos cognitivos que permiten al cerebro procesar conceptos complejos en milisegundos. Cada imagen debe ganarse su espacio.</p>
+        <ul style="margin-top:1rem">
+          <li>Imágenes de alta calidad y coherentes con el mensaje</li>
+          <li>Gráficos para representar datos y procesos</li>
+          <li>Iconos consistentes en estilo y tamaño</li>
+          <li>Evitar imágenes genéricas o de banco de fotos obvias</li>
+          <li>Infografías para síntesis de contenido complejo</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- REGLA 6x6 -->
+    <div class="regla-box reveal">
+      <h3>⚡ La Regla 6×6: El Antídoto contra el "Death by PowerPoint"</h3>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1.5rem">Una de las reglas más poderosas del diseño de presentaciones educativas. Simple, memorable y transformadora.</p>
+      <div class="regla-grid">
+        <div class="regla-item">
+          <div class="regla-num">6</div>
+          <p><strong style="color:white">Máximo 6 palabras por línea.</strong> Obliga a sintetizar, a elegir solo lo esencial. Si no cabe en 6 palabras, no pertenece a la diapositiva: pertenece a tu discurso oral.</p>
+        </div>
+        <div class="regla-item">
+          <div class="regla-num">6</div>
+          <p><strong style="color:white">Máximo 6 líneas por diapositiva.</strong> Cada diapositiva es un cartel, no un documento. Si necesitas más líneas, necesitas más diapositivas.</p>
+        </div>
+      </div>
+      <div style="margin-top:1.5rem;padding:1rem;background:rgba(255,255,255,0.04);border-radius:10px;font-size:0.85rem;color:var(--text-muted)">
+        💡 <strong style="color:white">La regla de oro:</strong> La diapositiva apoya tu discurso, no lo sustituye. Si el alumno puede leer la presentación y no necesitarte, has fallado como diseñador pedagógico.
+      </div>
+    </div>
+
+    <!-- COLOR -->
+    <div class="reveal" style="margin-top:3rem">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.6rem;color:white;margin-bottom:1rem">El Color como Lenguaje Pedagógico</h3>
+      <p style="color:var(--text-muted);font-size:0.95rem;margin-bottom:2rem">El color no es estético: es semántico. Cada color activa respuestas emocionales y cognitivas específicas en el cerebro. Usarlo de forma estratégica es una competencia docente de primer orden.</p>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch" style="background:linear-gradient(135deg,#6c3fc5,#8b5cf6)">PRIMARIOS</div>
+          <h4>Paleta Principal (máx. 3 tonos)</h4>
+          <p>Define la identidad visual de tu presentación. Elige colores que representen la emoción que quieres evocar: azules para confianza, verdes para crecimiento, morados para creatividad.</p>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background:linear-gradient(135deg,#f97316,#f59e0b)">ÉNFASIS</div>
+          <h4>Colores Cálidos para Destacar (máx. 2)</h4>
+          <p>Los colores cálidos (naranja, rojo, amarillo) activan la atención de forma instintiva. Úsalos exclusivamente para los puntos más importantes. Si todo está destacado, nada lo está.</p>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background:linear-gradient(135deg,#1e293b,#334155)">CONTRASTE</div>
+          <h4>Contraste Texto-Fondo</h4>
+          <p>La legibilidad es no negociable. Ratio de contraste mínimo recomendado por WCAG: 4.5:1 para texto normal. Texto oscuro sobre fondo claro o texto claro sobre fondo oscuro.</p>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background:linear-gradient(135deg,#10b981,#0ea5e9)">COHERENCIA</div>
+          <h4>Consistencia a lo largo de la presentación</h4>
+          <p>Usa siempre el mismo color para el mismo tipo de elemento: un color para títulos, otro para datos clave, otro para llamadas a la acción. La consistencia genera confianza cognitiva.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMAGEN TIPOGRAFÍA -->
+    <div class="content-block reveal" style="margin-top:3rem">
+      <div class="content-text">
+        <h3>Jerarquía Tipográfica: El Mapa de Lectura</h3>
+        <p>La jerarquía tipográfica es el sistema que guía el ojo del lector a través del contenido en el orden en que queremos que lo procese. No es opcional: es la arquitectura invisible de toda comunicación visual.</p>
+        <p>Un buen sistema tipográfico tiene al menos <strong>tres niveles</strong>: el título (H1) que captura la atención, el subtítulo (H2) que contextualiza, y el cuerpo de texto que desarrolla. Cada nivel debe ser visualmente distinguible a simple vista, sin necesidad de leer el contenido.</p>
+        <p>En el contexto educativo, la jerarquía tipográfica tiene una función pedagógica adicional: <strong>señala qué es más importante</strong>, ayudando al estudiante a construir su esquema mental del contenido antes de procesarlo en profundidad.</p>
+        <div class="chips">
+          <span class="chip purple">H1: Título principal</span>
+          <span class="chip teal">H2: Subtítulo</span>
+          <span class="chip orange">H3: Sección</span>
+          <span class="chip">Cuerpo: 24pt mínimo</span>
+        </div>
+      </div>
+      <div class="content-image">
+        <img src="images/typography_hierarchy.png" alt="Jerarquía tipográfica" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STORYTELLING -->
+<section id="storytelling">
+  <div class="reveal">
+    <div class="section-label">📖 Narrativa y Storytelling</div>
+    <h2 class="section-title">El Arte de Convertir Contenido en Historia</h2>
+    <p class="section-subtitle">El storytelling no es un recurso retórico: es la tecnología más antigua y eficaz que existe para transferir conocimiento entre mentes humanas.</p>
+
+    <div class="content-block">
+      <div class="content-text">
+        <h3>¿Por qué el cerebro aprende mejor con historias?</h3>
+        <p>Cuando escuchamos datos, se activan dos áreas del cerebro: las de procesamiento del lenguaje. Cuando escuchamos una historia, se activan <strong>hasta siete áreas cerebrales simultáneamente</strong>, incluyendo las áreas motoras, sensoriales y emocionales. La historia no solo informa: hace vivir.</p>
+        <p>Este fenómeno, conocido como <strong>"acoplamiento neuronal"</strong> (neural coupling), fue documentado por Uri Hasson en Princeton: el cerebro del narrador y el del oyente se sincronizan cuando hay una historia de por medio. Literalmente, pensamos juntos.</p>
+        <p>Para la educación, esto tiene implicaciones revolucionarias: <strong>un contenido narrado se recuerda hasta 22 veces más</strong> que el mismo contenido presentado en formato de lista o datos aislados (Jerome Bruner, 1986).</p>
+      </div>
+      <div class="content-image">
+        <img src="images/storytelling_classroom.jpeg" alt="Storytelling en el aula" />
+      </div>
+    </div>
+
+    <div class="quote-highlight reveal">
+      <blockquote>Las historias son el mecanismo de transmisión del conocimiento más antiguo de la humanidad. Antes de los libros, antes de la escritura, antes de las aulas, había historias alrededor del fuego. El aula del siglo XXI no puede ignorar lo que el cerebro humano lleva 200.000 años haciendo.</blockquote>
+      <cite>— Adaptado de Jerome Bruner, "Actual Minds, Possible Worlds" (1986)</cite>
+    </div>
+
+    <!-- ARC NARRATIVO -->
+    <div class="story-arc reveal">
+      <h3>🏛️ El Arco Narrativo en la Presentación Educativa</h3>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:2rem">Toda gran historia —y toda gran clase— sigue una estructura narrativa que genera tensión, mantiene la atención y produce satisfacción al resolverse. Aristóteles lo llamó "principio, nudo y desenlace". Nosotros lo llamamos diseño pedagógico.</p>
+      <div class="arc-steps">
+        <div class="arc-step">
+          <div class="arc-dot">🌍</div>
+          <h5>Mundo Ordinario</h5>
+          <p>El punto de partida: lo que el alumno ya sabe. Conectar con su realidad.</p>
+        </div>
+        <div class="arc-step">
+          <div class="arc-dot">⚡</div>
+          <h5>El Problema</h5>
+          <p>La pregunta detonadora que genera tensión cognitiva y curiosidad.</p>
+        </div>
+        <div class="arc-step">
+          <div class="arc-dot">🗺️</div>
+          <h5>El Viaje</h5>
+          <p>El contenido como aventura: conceptos, ejemplos, retos progresivos.</p>
+        </div>
+        <div class="arc-step">
+          <div class="arc-dot">🏆</div>
+          <h5>La Prueba</h5>
+          <p>La actividad o reto donde el alumno aplica lo aprendido.</p>
+        </div>
+        <div class="arc-step">
+          <div class="arc-dot">✨</div>
+          <h5>La Transformación</h5>
+          <p>El cierre: qué ha cambiado en el alumno. La nueva competencia adquirida.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TÉCNICAS -->
+    <div class="reveal" style="margin-top:3rem">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.6rem;color:white;margin-bottom:0.75rem">6 Técnicas de Storytelling para el Aula Digital</h3>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:2rem">Cada técnica tiene su momento y su propósito pedagógico. Combinarlas es el arte del docente narrador.</p>
+      <div class="tecnicas-grid">
+        <div class="tecnica-card">
+          <span class="tecnica-icon">🦸</span>
+          <h4>El Viaje del Héroe (Joseph Campbell)</h4>
+          <p>El alumno es el héroe. El contenido es el mapa de su aventura. Cada sesión lo lleva desde el mundo ordinario (lo que ya sabe) hasta el mundo extraordinario (el nuevo conocimiento) y lo transforma.</p>
+          <div class="tecnica-example">Ejemplo: "Hoy eres un diseñador instruccional que debe salvar a su clase del aburrimiento. Tu misión: crear una presentación que nadie pueda ignorar."</div>
+        </div>
+        <div class="tecnica-card">
+          <span class="tecnica-icon">❓</span>
+          <h4>La Pregunta Detonadora (Cliffhanger)</h4>
+          <p>Empezar con una pregunta que no puede responderse sin el contenido de la sesión. Genera tensión cognitiva que el cerebro necesita resolver. La curiosidad es el motor del aprendizaje.</p>
+          <div class="tecnica-example">Ejemplo: "¿Por qué el 80% de las presentaciones académicas se olvidan en menos de 24 horas? La respuesta cambiará cómo diseñas para siempre."</div>
+        </div>
+        <div class="tecnica-card">
+          <span class="tecnica-icon">🔢</span>
+          <h4>El Dato Sorprendente</h4>
+          <p>Un dato estadístico inesperado o contraintuitivo activa el sistema de alerta del cerebro y genera una necesidad inmediata de comprender. El dato debe sorprender, no confirmar.</p>
+          <div class="tecnica-example">Ejemplo: "El 65% de los estudiantes universitarios no recuerda el contenido de una clase 24 horas después. Pero si esa clase incluye una historia, ese porcentaje cae al 5%."</div>
+        </div>
+        <div class="tecnica-card">
+          <span class="tecnica-icon">👤</span>
+          <h4>El Caso Real o Persona Concreta</h4>
+          <p>El cerebro empatiza con personas, no con conceptos abstractos. Anclar el contenido en la historia de una persona real (o un caso de estudio) activa la empatía y facilita la transferencia.</p>
+          <div class="tecnica-example">Ejemplo: "María tiene 15 años, aprende mejor con imágenes y se desconecta a los 7 minutos. ¿Cómo diseñarías su clase de historia?"</div>
+        </div>
+        <div class="tecnica-card">
+          <span class="tecnica-icon">🔄</span>
+          <h4>La Analogía y la Metáfora</h4>
+          <p>Conectar lo desconocido con lo conocido a través de una imagen mental poderosa. Una buena metáfora comprime horas de explicación en segundos de comprensión.</p>
+          <div class="tecnica-example">Ejemplo: "Diseñar una presentación sin jerarquía visual es como construir una ciudad sin señales de tráfico: todo el mundo se mueve, pero nadie llega a ningún sitio."</div>
+        </div>
+        <div class="tecnica-card">
+          <span class="tecnica-icon">🎭</span>
+          <h4>El Conflicto y la Tensión Narrativa</h4>
+          <p>Sin conflicto no hay historia. En educación, el conflicto es la disonancia cognitiva: el momento en que lo que el alumno creía se enfrenta a evidencia que lo contradice. Ese momento es el aprendizaje.</p>
+          <div class="tecnica-example">Ejemplo: "Creías que más información en la diapositiva = más aprendizaje. Los datos dicen exactamente lo contrario. Veamos por qué."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMAGEN HERO JOURNEY -->
+    <div class="content-block reverse reveal" style="margin-top:3rem">
+      <div class="content-text">
+        <h3>El Viaje del Héroe aplicado a la Gamificación</h3>
+        <p>El modelo del Viaje del Héroe de Joseph Campbell no es solo una estructura narrativa: es el esqueleto de toda experiencia gamificada bien diseñada. Los videojuegos más exitosos del mundo lo usan de forma consciente.</p>
+        <p>En el aula gamificada, el alumno parte de un <strong>mundo ordinario</strong> (sus conocimientos previos), recibe una <strong>llamada a la aventura</strong> (el reto o misión de la actividad), encuentra <strong>mentores y aliados</strong> (el docente, los compañeros, los recursos), supera <strong>pruebas y obstáculos</strong> (las actividades y evaluaciones) y regresa <strong>transformado</strong> con el nuevo conocimiento integrado.</p>
+        <p>Esta estructura no es arbitraria: responde a cómo el cerebro humano procesa y retiene la experiencia. Es, literalmente, la arquitectura del aprendizaje significativo.</p>
+        <div class="chips">
+          <span class="chip purple">Mundo Ordinario</span>
+          <span class="chip teal">Llamada a la Aventura</span>
+          <span class="chip orange">Pruebas y Retos</span>
+          <span class="chip green">Transformación</span>
+        </div>
+      </div>
+      <div class="content-image">
+        <img src="images/hero_journey.jpg" alt="El Viaje del Héroe" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- NEURODIDÁCTICA -->
+<section id="neuro">
+  <div class="reveal">
+    <div class="section-label">🧠 Neurodidáctica del Diseño</div>
+    <h2 class="section-title">Lo que la neurociencia nos dice sobre el aprendizaje visual</h2>
+    <p class="section-subtitle">Diseñar para el cerebro no es una metáfora: es una disciplina. Conocer cómo funciona la memoria, la atención y la emoción nos hace mejores diseñadores pedagógicos.</p>
+
+    <div class="neuro-grid">
+      <div class="neuro-card">
+        <span class="neuro-icon">⚡</span>
+        <div class="neuro-stat" style="color:var(--yellow)">7±2</div>
+        <h4>Capacidad de la Memoria de Trabajo</h4>
+        <p>El cerebro solo puede procesar 7 (±2) elementos simultáneamente. Más información en pantalla no es más aprendizaje: es sobrecarga cognitiva.</p>
+      </div>
+      <div class="neuro-card">
+        <span class="neuro-icon">🎯</span>
+        <div class="neuro-stat" style="color:var(--teal)">8 seg</div>
+        <h4>Ventana de Atención Inicial</h4>
+        <p>Tienes 8 segundos para captar la atención de tu audiencia antes de que el cerebro decida si vale la pena invertir recursos cognitivos en lo que ve.</p>
+      </div>
+      <div class="neuro-card">
+        <span class="neuro-icon">❤️</span>
+        <div class="neuro-stat" style="color:var(--pink)">22×</div>
+        <h4>Potencia del Storytelling</h4>
+        <p>El contenido narrado como historia se recuerda hasta 22 veces más que el mismo contenido en formato de lista o datos aislados (Bruner, 1986).</p>
+      </div>
+      <div class="neuro-card">
+        <span class="neuro-icon">🖼️</span>
+        <div class="neuro-stat" style="color:var(--orange)">60K×</div>
+        <h4>Velocidad de Procesamiento Visual</h4>
+        <p>El cerebro procesa imágenes 60.000 veces más rápido que texto. Una imagen bien elegida comunica en milisegundos lo que un párrafo tarda segundos.</p>
+      </div>
+      <div class="neuro-card">
+        <span class="neuro-icon">🔄</span>
+        <div class="neuro-stat" style="color:var(--green)">3×</div>
+        <h4>Efecto de la Repetición Espaciada</h4>
+        <p>Revisar un concepto 3 veces con intervalos crecientes multiplica la retención a largo plazo. El diseño de la presentación debe facilitar la revisión.</p>
+      </div>
+      <div class="neuro-card">
+        <span class="neuro-icon">🎵</span>
+        <div class="neuro-stat" style="color:var(--purple-light)">+40%</div>
+        <h4>Impacto del Audio en el Aprendizaje</h4>
+        <p>La combinación de audio y visual aumenta la retención hasta un 40% respecto al visual solo (Mayer, 2009). El podcast educativo no es un lujo: es estrategia.</p>
+      </div>
+    </div>
+
+    <div class="quote-highlight reveal" style="margin-top:2rem">
+      <blockquote>No enseñamos contenidos: creamos condiciones para que el cerebro los construya. El diseño visual, la narrativa y la emoción no son complementos del aprendizaje: son sus condiciones de posibilidad.</blockquote>
+      <cite>— Principio de la Neurodidáctica aplicada al diseño instruccional</cite>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ACTIVIDAD 2 -->
+<section id="actividad">
+  <div class="reveal">
+    <div class="section-label">🎯 Actividad 2</div>
+    <div class="actividad-header">
+      <div class="actividad-badge">⏱ Entrega programada · Actividad evaluable</div>
+      <h2>Diseñando Recursos Multimedia para una Experiencia Gamificada</h2>
+      <p>Esta actividad integra todas las competencias trabajadas en el módulo: diseño visual, narrativa, curación de contenidos, creación de recursos multimedia (imagen y audio) y uso crítico de la IA generativa. El resultado es un banco de recursos completo para una experiencia gamificada real en tu aula.</p>
+      <div class="chips" style="margin-top:1.5rem">
+        <span class="chip orange">Extensión: máx. 6 páginas + 2 de IA</span>
+        <span class="chip teal">Fuente: Calibri 12 · Interlineado 1.5</span>
+        <span class="chip purple">Citas: APA 7ª edición</span>
+        <span class="chip green">IA: permitida y recomendada</span>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:white;margin-bottom:1.5rem">¿Qué debes hacer? Las 7 tareas</h3>
+    <div class="tareas-grid">
+      <div class="tarea-card">
+        <div class="tarea-num" style="color:var(--purple-light)">TAREA 01</div>
+        <h4>Diseña tu actividad gamificada</h4>
+        <p>Describe con claridad la actividad que quieres realizar en el aula y la estructura de tu gamificación: mecánicas, dinámicas, narrativa y progresión. Define los recursos que necesitarás y en qué formato multimedia los crearás.</p>
+        <div class="tarea-tip">💡 Tip: Usa el Viaje del Héroe como estructura narrativa de tu gamificación.</div>
+      </div>
+      <div class="tarea-card">
+        <div class="tarea-num" style="color:var(--teal)">TAREA 02</div>
+        <h4>Búsqueda avanzada y curación</h4>
+        <p>Aplica estrategias de búsqueda avanzada para seleccionar recursos digitales de calidad. Crea un banco de recursos organizado con una herramienta de curación (Wakelet, Symbaloo, Padlet, etc.).</p>
+        <div class="tarea-tip">💡 Tip: Verifica siempre la licencia de uso (Creative Commons) de cada recurso.</div>
+      </div>
+      <div class="tarea-card">
+        <div class="tarea-num" style="color:var(--orange)">TAREA 03</div>
+        <h4>Crea y edita recursos visuales</h4>
+        <p>Diseña y edita imágenes para tu actividad: escenarios temáticos, personajes, fichas de actividades. Puedes usar IA para generarlas. Cada recurso debe tener un propósito pedagógico claro.</p>
+        <div class="tarea-tip">💡 Tip: Canva, Adobe Firefly, Midjourney o DALL-E son excelentes opciones.</div>
+      </div>
+      <div class="tarea-card">
+        <div class="tarea-num" style="color:var(--pink)">TAREA 04</div>
+        <h4>Graba y edita recursos de audio</h4>
+        <p>Crea pistas de audio para tu actividad: introducción al tema como anuncio, pistas para resolver tareas, enunciados de retos. Puedes usar IA para generar guiones y voces.</p>
+        <div class="tarea-tip">💡 Tip: ElevenLabs, Murf.ai o Audacity son herramientas muy accesibles para docentes.</div>
+      </div>
+      <div class="tarea-card">
+        <div class="tarea-num" style="color:var(--green)">TAREA 05</div>
+        <h4>Completa el banco de recursos</h4>
+        <p>Añade todos los recursos digitales creados al banco. Debe incluir al menos un recurso de cada tipo (visual, audio, curado). Cada recurso necesita: captura de pantalla, enlace público y cita APA.</p>
+        <div class="tarea-tip">💡 Tip: Organiza el banco por tipo de recurso y por momento de uso en la actividad.</div>
+      </div>
+      <div class="tarea-card">
+        <div class="tarea-num" style="color:var(--yellow)">TAREA 06</div>
+        <h4>Redacta la conclusión y reflexión</h4>
+        <p>Justifica la elección de herramientas y estrategias en relación con los estilos de aprendizaje. Explica cómo los recursos creados facilitan la accesibilidad y la motivación del estudiantado.</p>
+        <div class="tarea-tip">💡 Tip: Conecta tus decisiones con teorías pedagógicas (Mayer, Paivio, Gardner).</div>
+      </div>
+      <div class="tarea-card">
+        <div class="tarea-num" style="color:var(--teal)">TAREA 07</div>
+        <h4>Documenta el uso de la IA</h4>
+        <p>En 2 páginas adicionales, documenta cómo usaste la IA: qué prompts generaste, qué resultados obtuviste, qué evaluación crítica hiciste y cómo los usaste de forma ética.</p>
+        <div class="tarea-tip">💡 Tip: Incluye capturas de tus conversaciones con la IA y reflexiona sobre sus limitaciones.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EJEMPLO RESOLUCIÓN -->
+<section id="ejemplo">
+  <div class="reveal">
+    <div class="section-label">✨ Ejemplo de Resolución</div>
+    <div class="ejemplo-section">
+      <div class="ejemplo-badge">⭐ Nivel Sobresaliente · Puntuación: 9.8 / 10</div>
+      <h2>Ejemplo resuelto: "La Odisea del Conocimiento"</h2>
+      <p>A continuación se presenta un ejemplo completo de resolución de la Actividad 2 con nivel de sobresaliente. Analiza cada sección, observa las decisiones pedagógicas y úsalo como referencia —no como plantilla para copiar, sino como modelo para superar.</p>
+
+      <div class="ejemplo-block purple">
+        <h4>🎮 TAREA 1 · Diseño de la Actividad Gamificada</h4>
+        <p><strong>Nombre de la actividad:</strong> "La Odisea del Conocimiento" — Escape Room Digital para la asignatura de Historia del Arte (4º ESO).</p>
+        <p style="margin-top:0.75rem"><strong>Narrativa:</strong> Los estudiantes son arqueólogos digitales que han descubierto una sala sellada en el Museo del Prado. Para abrirla, deben resolver 5 retos relacionados con los movimientos artísticos del siglo XX. Cada reto desbloqueado revela una pista del código final. El equipo que descifre el código completo en menos tiempo "salva" la obra de arte.</p>
+        <p style="margin-top:0.75rem"><strong>Estructura gamificada:</strong> Equipos de 4 personas · 5 retos progresivos · Sistema de pistas (máx. 3 por equipo) · Tabla de clasificación en tiempo real con Mentimeter · Recompensa: badge digital "Arqueólogo del Arte" en Genially.</p>
+        <p style="margin-top:0.75rem"><strong>Recursos necesarios:</strong> Imagen de portada del escape room (IA generativa), audio de introducción narrativa (podcast), fichas de cada reto con temática museística, banco de recursos curado con obras de arte de dominio público.</p>
+      </div>
+
+      <div class="ejemplo-block teal">
+        <h4>🔍 TAREA 2 · Estrategias de Búsqueda y Curación</h4>
+        <p><strong>Estrategia de búsqueda avanzada utilizada:</strong> Operadores booleanos en Google (site:edu, filetype:pdf, "Creative Commons"), búsqueda en Europeana y Wikimedia Commons para obras de dominio público, y uso de Google Scholar para fundamentación pedagógica.</p>
+        <p style="margin-top:0.75rem"><strong>Herramienta de curación:</strong> Wakelet — colección pública "Odisea del Conocimiento" organizada en 4 secciones: Obras de Arte (dominio público), Recursos Pedagógicos, Herramientas Digitales, y Bibliografía APA.</p>
+        <p style="margin-top:0.75rem"><strong>Criterios de selección:</strong> Pertinencia curricular, licencia libre de derechos, calidad visual (mínimo 1200px), fuente institucional verificada (museos, universidades, organismos públicos).</p>
+        <p style="margin-top:0.75rem"><strong>Enlace al banco:</strong> <span style="color:var(--teal)">wakelet.com/wake/odisea-conocimiento-ejemplo</span> (enlace de referencia)</p>
+      </div>
+
+      <div class="ejemplo-block orange">
+        <h4>🖼️ TAREA 3 · Recursos Visuales Creados</h4>
+        <p><strong>Recurso 1 — Portada del Escape Room:</strong> Imagen generada con Adobe Firefly (prompt: "ancient museum hall with mysterious sealed door, dramatic lighting, archaeological artifacts, digital art style"). Editada en Canva para añadir título y elementos de identidad visual de la actividad.</p>
+        <p style="margin-top:0.75rem"><strong>Recurso 2 — Personaje guía "Atenea":</strong> Avatar de arqueóloga generado con Midjourney, editado con fondo transparente en Remove.bg. Función: guía narrativa que aparece en cada reto con instrucciones.</p>
+        <p style="margin-top:0.75rem"><strong>Recurso 3 — 5 Fichas de Reto:</strong> Diseñadas en Canva con plantilla personalizada. Cada ficha incluye: número de reto, imagen de la obra de arte, pregunta, espacio de respuesta y pista visual codificada.</p>
+        <ul style="margin-top:0.75rem">
+          <li>Todas las imágenes tienen resolución mínima de 1920×1080px</li>
+          <li>Paleta de colores consistente: dorado, negro y terracota (evoca el mundo antiguo)</li>
+          <li>Tipografía: Cinzel para títulos (evoca la antigüedad clásica), Lato para cuerpo</li>
+          <li>Cada recurso incluye enlace público y cita APA de las obras originales</li>
+        </ul>
+      </div>
+
+      <div class="ejemplo-block pink">
+        <h4>🎙️ TAREA 4 · Recursos de Audio Creados</h4>
+        <p><strong>Recurso 1 — Introducción narrativa (2 min 30 seg):</strong> Guion generado con ChatGPT (prompt: "Escribe una introducción narrativa de 300 palabras para un escape room de Historia del Arte, en tono de aventura arqueológica, para estudiantes de 4º ESO"). Voz generada con ElevenLabs (voz "Mateo", español neutro). Editado en Audacity: música de fondo (Pixabay, licencia libre), efectos de sonido de pasos y puerta antigua.</p>
+        <p style="margin-top:0.75rem"><strong>Recurso 2 — Pista de audio para el Reto 3 (45 seg):</strong> Descripción oral de una obra de arte sin revelar el título. El estudiante debe identificarla. Generado con ElevenLabs, editado con efecto de "radio antigua" para reforzar la narrativa.</p>
+        <p style="margin-top:0.75rem"><strong>Recurso 3 — Jingle de victoria (15 seg):</strong> Generado con Suno.ai (prompt: "epic orchestral fanfare, 15 seconds, victory theme, suitable for educational game"). Usado al desbloquear cada reto.</p>
+      </div>
+
+      <div class="ejemplo-block green">
+        <h4>📝 TAREA 6 · Conclusión y Reflexión Pedagógica</h4>
+        <p>La actividad "Odisea del Conocimiento" integra los principios del aprendizaje multimedia de Mayer (2009) al combinar canal visual y auditivo de forma complementaria, evitando la sobrecarga cognitiva. La narrativa del escape room aplica el modelo del Viaje del Héroe (Campbell, 1949), convirtiendo al estudiante en protagonista activo de su aprendizaje.</p>
+        <p style="margin-top:0.75rem">La elección de Wakelet como herramienta de curación responde a su interfaz visual e intuitiva, que facilita la accesibilidad para estudiantes con diferentes estilos de aprendizaje (Gardner, 1983). Los recursos visuales creados con IA fueron evaluados críticamente: se descartaron aquellos con sesgos de representación cultural y se priorizaron los que reflejaban diversidad.</p>
+        <p style="margin-top:0.75rem">El uso del audio como canal narrativo primario responde a la evidencia neurodidáctica sobre el efecto de la voz humana en la activación emocional y la retención (Schacter, 2001). La música de fondo a bajo volumen activa el estado de "alerta relajada" óptimo para el aprendizaje (Jensen, 2005).</p>
+      </div>
+
+      <div class="ejemplo-nota">
+        <strong>⚠️ Nota importante:</strong> Este ejemplo es una guía de referencia para entender el nivel de profundidad, coherencia pedagógica y detalle esperado. Tu actividad debe ser <strong>original, contextualizada en tu asignatura real</strong> y reflejar tus propias decisiones pedagógicas. Copiar este ejemplo sería una oportunidad perdida de aprendizaje genuino.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RÚBRICA -->
+<section id="rubrica">
+  <div class="reveal">
+    <div class="section-label">📊 Rúbrica de Evaluación</div>
+    <h2 class="section-title">¿Cómo se evaluará tu trabajo?</h2>
+    <p class="section-subtitle">Conocer los criterios de evaluación antes de empezar no es hacer trampa: es diseñar con intención. Cada decisión que tomes debe poder justificarse pedagógicamente.</p>
+
+    <div class="rubrica-section">
+      <h3>Criterios y Niveles de Logro</h3>
+      <div style="overflow-x:auto">
+        <table class="rubrica-table">
+          <thead>
+            <tr>
+              <th>Criterio</th>
+              <th>Nivel 1 — Suspenso</th>
+              <th>Nivel 2 — Aprobado</th>
+              <th>Nivel 3 — Notable</th>
+              <th>Nivel 4 — Sobresaliente</th>
+              <th>Peso</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>🎮 Diseño de la actividad gamificada</td>
+              <td class="nivel-1">Sin estructura clara ni enfoque gamificado coherente.</td>
+              <td class="nivel-2">Elementos gamificados sin cohesión ni narrativa clara.</td>
+              <td class="nivel-3">Actividad estructurada y creativa con integración efectiva de elementos motivadores.</td>
+              <td class="nivel-4">Narrativa envolvente, enfoque gamificado sólido y atractivo. Diseño innovador y pedagógicamente fundamentado.</td>
+              <td><span class="peso-badge">10%</span></td>
+            </tr>
+            <tr>
+              <td>🔍 Estrategias de búsqueda y curación</td>
+              <td class="nivel-1">Recursos no pertinentes. Sin banco de recursos.</td>
+              <td class="nivel-2">Estrategias básicas. Banco incompleto.</td>
+              <td class="nivel-3">Estrategias avanzadas. Banco de recursos completo y organizado.</td>
+              <td class="nivel-4">Recursos de alta calidad y relevancia pedagógica. Banco completo, bien organizado y con criterios de selección explícitos.</td>
+              <td><span class="peso-badge">20%</span></td>
+            </tr>
+            <tr>
+              <td>🖼️ Integración de recursos visuales</td>
+              <td class="nivel-1">Sin imágenes editadas o sin relevancia para la actividad.</td>
+              <td class="nivel-2">Imágenes incorporadas con calidad básica.</td>
+              <td class="nivel-3">Imágenes editadas con calidad y adaptadas a la experiencia gamificada.</td>
+              <td class="nivel-4">Imágenes editadas con precisión y creatividad. Edición avanzada y coherencia didáctica en su aplicación.</td>
+              <td><span class="peso-badge">20%</span></td>
+            </tr>
+            <tr>
+              <td>🎙️ Integración de recursos de audio</td>
+              <td class="nivel-1">Sin podcast o audio, o sin relevancia para la actividad.</td>
+              <td class="nivel-2">Audio con poca edición o sin propósito claro.</td>
+              <td class="nivel-3">Podcast estructurado y adaptado a la experiencia gamificada.</td>
+              <td class="nivel-4">Audio editado con precisión y creatividad. Edición avanzada y coherencia didáctica. Variedad y complejidad de recursos.</td>
+              <td><span class="peso-badge">20%</span></td>
+            </tr>
+            <tr>
+              <td>🤖 Uso crítico de la IA</td>
+              <td class="nivel-1">Sin uso de IA o uso no documentado.</td>
+              <td class="nivel-2">Uso de IA citado pero sin valoración crítica del resultado.</td>
+              <td class="nivel-3">Uso responsable con prompts adecuados y análisis crítico de las respuestas.</td>
+              <td class="nivel-4">Uso responsable, prompts eficientes, análisis crítico profundo, uso ético y cita correcta. Reflexión sobre limitaciones.</td>
+              <td><span class="peso-badge">10%</span></td>
+            </tr>
+            <tr>
+              <td>💬 Justificación y argumentación</td>
+              <td class="nivel-1">Sin explicación de la relación entre recursos y objetivos.</td>
+              <td class="nivel-2">Justificación superficial del impacto en el aprendizaje.</td>
+              <td class="nivel-3">Argumentación clara relacionando recursos con objetivos pedagógicos.</td>
+              <td class="nivel-4">Justificación sólida con análisis del impacto de cada recurso en el aprendizaje y la motivación. Fundamentación teórica.</td>
+              <td><span class="peso-badge">10%</span></td>
+            </tr>
+            <tr>
+              <td>📝 Redacción, formato y citación</td>
+              <td class="nivel-1">Sin normativa APA. Documento sin formato. Lenguaje coloquial.</td>
+              <td class="nivel-2">Cumple parcialmente APA. Formato mayormente homogéneo.</td>
+              <td class="nivel-3">Cumple APA. Formato correcto pero mejorable en estilo.</td>
+              <td class="nivel-4">APA impecable. Formato elegante y sin errores. Redacción académica de alta calidad. Expresión propia del ámbito universitario.</td>
+              <td><span class="peso-badge">10%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="puntuacion-total">Puntuación máxima: <strong>10 puntos</strong></div>
+
+      <div class="penalizacion-box">
+        <strong>⚠️ Penalizaciones ortográficas:</strong> -0,25 puntos por cada 5 faltas de acentuación · -0,10 puntos por cada falta ortográfica. Cuida la redacción: la forma es parte del mensaje académico.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RECURSOS -->
+<section id="recursos">
+  <div class="reveal">
+    <div class="section-label">🔗 Recursos de Apoyo</div>
+    <h2 class="section-title">Todo lo que necesitas para brillar</h2>
+    <div class="recursos-grid">
+      <div class="recurso-card">
+        <span class="recurso-icon">🎨</span>
+        <h4>Canva para Educación</h4>
+        <p>Diseño visual profesional con miles de plantillas educativas. Versión Pro gratuita para docentes.</p>
+        <a href="https://www.canva.com/education/" target="_blank" class="recurso-link">→ Acceder a Canva Edu</a>
+      </div>
+      <div class="recurso-card">
+        <span class="recurso-icon">🤖</span>
+        <h4>Adobe Firefly</h4>
+        <p>Generación de imágenes con IA de Adobe. Entrenado con imágenes con licencia: uso ético garantizado.</p>
+        <a href="https://firefly.adobe.com/" target="_blank" class="recurso-link">→ Acceder a Firefly</a>
+      </div>
+      <div class="recurso-card">
+        <span class="recurso-icon">🎙️</span>
+        <h4>ElevenLabs (voz IA)</h4>
+        <p>Generación de voz realista en español. Ideal para crear narraciones y podcasts educativos con IA.</p>
+        <a href="https://elevenlabs.io/" target="_blank" class="recurso-link">→ Acceder a ElevenLabs</a>
+      </div>
+      <div class="recurso-card">
+        <span class="recurso-icon">🎵</span>
+        <h4>Suno.ai (música IA)</h4>
+        <p>Generación de música y jingles con IA. Crea bandas sonoras para tus actividades gamificadas.</p>
+        <a href="https://suno.ai/" target="_blank" class="recurso-link">→ Acceder a Suno</a>
+      </div>
+      <div class="recurso-card">
+        <span class="recurso-icon">📚</span>
+        <h4>Wakelet (curación)</h4>
+        <p>Herramienta de curación de contenidos visual e intuitiva. Perfecta para crear bancos de recursos compartibles.</p>
+        <a href="https://wakelet.com/" target="_blank" class="recurso-link">→ Acceder a Wakelet</a>
+      </div>
+      <div class="recurso-card">
+        <span class="recurso-icon">🖼️</span>
+        <h4>Europeana (imágenes libres)</h4>
+        <p>Millones de obras de arte, fotografías y documentos históricos en dominio público. Fuente perfecta para actividades culturales.</p>
+        <a href="https://www.europeana.eu/" target="_blank" class="recurso-link">→ Acceder a Europeana</a>
+      </div>
+      <div class="recurso-card">
+        <span class="recurso-icon">🎧</span>
+        <h4>Audacity (edición audio)</h4>
+        <p>Editor de audio gratuito y profesional. Ideal para editar podcasts, añadir música de fondo y efectos de sonido.</p>
+        <a href="https://www.audacityteam.org/" target="_blank" class="recurso-link">→ Descargar Audacity</a>
+      </div>
+      <div class="recurso-card">
+        <span class="recurso-icon">✂️</span>
+        <h4>Remove.bg (fondo transparente)</h4>
+        <p>Elimina el fondo de cualquier imagen en segundos con IA. Esencial para crear personajes y elementos para tus actividades.</p>
+        <a href="https://www.remove.bg/" target="_blank" class="recurso-link">→ Acceder a Remove.bg</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRÓXIMA CLASE -->
+<section id="proxima">
+  <div class="reveal">
+    <div class="section-label">🚀 Próxima Clase</div>
+    <div class="proxima-grid">
+      <div class="proxima-content">
+        <h3>Clase 12 · Tema 7: Evaluación Gamificada</h3>
+        <p>En la próxima sesión daremos el salto de la creación a la evaluación. Aprenderemos a diseñar sistemas de evaluación que mantengan la motivación, proporcionen retroalimentación inmediata y generen datos de aprendizaje accionables.</p>
+        <div class="proxima-temas">
+          <div class="proxima-tema">
+            <div class="proxima-tema-num">1</div>
+            <p><strong>Evaluación formativa gamificada:</strong> badges, puntos y tablas de clasificación como herramientas de feedback</p>
+          </div>
+          <div class="proxima-tema">
+            <div class="proxima-tema-num">2</div>
+            <p><strong>Kahoot, Quizizz y Socrative:</strong> diseño de cuestionarios gamificados con impacto real en el aprendizaje</p>
+          </div>
+          <div class="proxima-tema">
+            <div class="proxima-tema-num">3</div>
+            <p><strong>Analítica del aprendizaje:</strong> cómo leer los datos que generan tus herramientas digitales</p>
+          </div>
+          <div class="proxima-tema">
+            <div class="proxima-tema-num">4</div>
+            <p><strong>Resolución Actividad 2</strong> y presentación de los mejores trabajos de la clase</p>
+          </div>
+        </div>
+      </div>
+      <div class="proxima-image">
+        <img src="images/gamification_elements.png" alt="Gamificación educativa" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-nav">
+    <a href="#problema">Problema</a>
+    <a href="#diseno">Diseño Visual</a>
+    <a href="#storytelling">Storytelling</a>
+    <a href="#neuro">Neurodidáctica</a>
+    <a href="#actividad">Actividad 2</a>
+    <a href="#ejemplo">Ejemplo</a>
+    <a href="#rubrica">Rúbrica</a>
+    <a href="#recursos">Recursos</a>
+  </div>
+  <div class="footer-copy">Clase 11 · Tema 6 Parte II · Máster en Gamificación Educativa · UNIR · Arasay Padrón Álvarez</div>
+</footer>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    document.getElementById('progress-bar').style.width = progress + '%';
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Active nav
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      if (window.scrollY >= sectionTop) current = section.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
